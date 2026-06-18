@@ -90,20 +90,20 @@ const Step1SetUp = ({onStart}) => {
     initial={{ opacity: 0 }}
     animate={{ opacity: 1 }}
     transition={{ duration: 0.6 }}
-    className='min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-100 to-gray-200 px-4'>
-      <div className='w-full max-w-6xl bg-white rounded-3xl shadow-2xl grid md:grid-cols-2 overflow-hidden'>
+    className='min-h-screen flex items-center justify-center px-4'>
+      <div className='w-full max-w-6xl rounded-[32px] border border-white/10 bg-slate-950/75 shadow-[0_30px_120px_rgba(0,0,0,0.35)] grid md:grid-cols-2 overflow-hidden backdrop-blur-2xl'>
         {/* Left side */}
         <motion.div 
         initial={{ x: -80, opacity: 0 }}
         animate={{ x: 0, opacity: 1 }}
         transition={{ duration: 0.7 }}
-        className='relative bg-gradient-to-br from-green-50 to-green-100 p-12 flex flex-col justify-center'>
+        className='relative bg-gradient-to-br from-emerald-500/20 via-cyan-500/10 to-violet-500/20 p-12 flex flex-col justify-center border-r border-white/10'>
 
-          <h2 className='text-4xl font-bold text-gray-800 mb-6'>
+          <h2 className='text-4xl font-bold text-white mb-6'>
             Start Your AI Interview
           </h2>
 
-          <p className='text-gray-600 mb-10'>
+          <p className='text-slate-300 mb-10'>
             Practice real interviewScenarios powered by AI.
             Improve Communication, technical skills, and confidence.
           </p>
@@ -133,9 +133,9 @@ const Step1SetUp = ({onStart}) => {
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ delay: 0.3 + index * 0.15 }}
                 whileHover={{ scale: 1.03 }}
-                className='flex items-center space-x-4 bg-white p-4 rounded-xl shadow-sm cursor-pointer'>
+                className='flex items-center space-x-4 rounded-2xl border border-white/10 bg-white/5 p-4 shadow-lg shadow-black/10 cursor-pointer backdrop-blur-xl'>
                   {item.icon}
-                  <span className='text-gray-700 font-medium'>{item.text}</span>
+                  <span className='text-slate-100 font-medium'>{item.text}</span>
                 </motion.div>
               ))
             }
@@ -148,8 +148,8 @@ const Step1SetUp = ({onStart}) => {
         initial={{ x: 80, opacity: 0 }}
         animate={{ x: 0, opacity: 1 }}
         transition={{ duration: 0.7 }}
-        className='p-12 bg-white'>
-          <h2 className='text-3xl font-bold text-gray-800 mb-8'>
+        className='p-12 bg-transparent'>
+          <h2 className='text-3xl font-bold text-white mb-8'>
             Interview SetUp
           </h2>
 
@@ -159,7 +159,7 @@ const Step1SetUp = ({onStart}) => {
               <input 
               type="text" 
               placeholder='Enter role' 
-              className='w-full pl-12 pr-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-green-500 outline-none transition' 
+              className='w-full pl-12 pr-4 py-3 rounded-2xl border border-white/10 bg-white/5 text-white placeholder:text-slate-500 focus:ring-2 focus:ring-cyan-400 outline-none transition backdrop-blur-xl' 
               onChange={(e) => setRole(e.target.value)} 
               value={role} />
             </div>
@@ -169,7 +169,7 @@ const Step1SetUp = ({onStart}) => {
               <input 
               type="text" 
               placeholder='Experience (e.g. 2 years)' 
-              className='w-full pl-12 pr-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-green-500 outline-none transition' 
+              className='w-full pl-12 pr-4 py-3 rounded-2xl border border-white/10 bg-white/5 text-white placeholder:text-slate-500 focus:ring-2 focus:ring-cyan-400 outline-none transition backdrop-blur-xl' 
               onChange={(e) => setExperience(e.target.value)} 
               value={experience} />
 
@@ -178,7 +178,7 @@ const Step1SetUp = ({onStart}) => {
             <select 
               value={mode} 
               onChange={(e) => setMode(e.target.value)}
-              className='w-full py-3 px-4 border border-gray-200 rounded-xl focus:ring-2 focus:ring-green-500 outline-none transition'>
+              className='w-full py-3 px-4 rounded-2xl border border-white/10 bg-white/5 text-white focus:ring-2 focus:ring-cyan-400 outline-none transition backdrop-blur-xl'>
 
               <option value="Technical">Technical Interview</option>
               <option value="HR">HR Interview</option>
@@ -190,9 +190,9 @@ const Step1SetUp = ({onStart}) => {
                 <motion.div 
                 whileHover={{scale: 1.02}}
                 onClick={() => document.getElementById("resume-upload").click()}
-                className='border-2 border-dashed border-gray-300 rounded-xl p-8 text-center cursor-pointer hover:border-green-500 hover:bg-green-50 transition'> 
+                className='border-2 border-dashed border-white/20 rounded-2xl p-8 text-center cursor-pointer hover:border-cyan-400/60 hover:bg-white/5 transition'> 
                   <FaFileUpload 
-                  className='text-4xl mx-auto text-green-600 mb-3' />
+                  className='text-4xl mx-auto text-cyan-300 mb-3' />
 
                   <input 
                   accept='application/pdf'
@@ -202,7 +202,7 @@ const Step1SetUp = ({onStart}) => {
                   onChange={(e) => setResumeFile(e.target.files[0])}
                   />
                   <p 
-                  className='text-gray-500 font-medium'>
+                  className='text-slate-400 font-medium'>
                   {resumeFile ? resumeFile.name : "Click to upload resume (optional)"}
                   </p>
 
@@ -210,7 +210,7 @@ const Step1SetUp = ({onStart}) => {
                     <motion.button
                     whileHover={{ scale:1.02 }}
                     onClick={(e) => {e.stopPropagation(); handleUploadResume();}}
-                    className='mt-4 bg-gray-900 text-white px-5 py-2 rounded-lg hover:bg-gray-800 transition'>
+                    className='mt-4 bg-gradient-to-r from-emerald-500 via-cyan-500 to-violet-500 text-white px-5 py-2 rounded-xl hover:opacity-90 transition'>
                       {analysing ? "Analysing..." : "Analyse Resume"}
 
                     </motion.button>
@@ -223,16 +223,16 @@ const Step1SetUp = ({onStart}) => {
                 <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                className='bg-gray-50 border border-gray-200 rounded-xl p-5 space-y-4'>
+                className='border border-white/10 rounded-2xl p-5 space-y-4 bg-white/5 backdrop-blur-xl'>
                   <h3
-                  className='text-lg font-semibold text-gray-800'>
+                  className='text-lg font-semibold text-white'>
                     Resume Analysis result
                   </h3>
 
                   {projects.length >0 &&(
                     <div>
-                    <p className='font-medium text-gray-700 mb-1'>Projects:</p>
-                    <ul className='list-disc list-inside text-gray-600 space-y-1'>
+                    <p className='font-medium text-slate-200 mb-1'>Projects:</p>
+                    <ul className='list-disc list-inside text-slate-300 space-y-1'>
                       {projects.map((project,index) => (
                         <li key={index}>{project}</li>
                       ))}
@@ -242,10 +242,10 @@ const Step1SetUp = ({onStart}) => {
 
                   {skills.length >0 &&(
                     <div>
-                    <p className='font-medium text-gray-700 mb-1'>Skills:</p>
+                    <p className='font-medium text-slate-200 mb-1'>Skills:</p>
                     <div className='flex flex-wrap gap-2'>
                       {skills.map((skill,index) => (
-                        <span key={index} className='bg-green-100 text-green-700 px-3 py-1 rounded-full text-sm'>{skill}</span>
+                        <span key={index} className='rounded-full border border-white/10 bg-gradient-to-r from-emerald-500/20 via-cyan-500/20 to-violet-500/20 px-3 py-1 text-sm text-cyan-100'>{skill}</span>
                       ))}
                     </div>
                     </div>
@@ -258,7 +258,7 @@ const Step1SetUp = ({onStart}) => {
                 <motion.p
                 initial={{ opacity: 0, y: -10 }}
                 animate={{ opacity: 1, y: 0 }}
-                className='text-center text-sm text-red-500 font-medium'>
+                className='text-center text-sm text-rose-300 font-medium'>
                   Low credits ({userData.credits}). You need at least 50 to start an interview.
                 </motion.p>
               )}
@@ -268,7 +268,7 @@ const Step1SetUp = ({onStart}) => {
               disabled={!role || !experience || loading || (userData && userData.credits < 50)}
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.95 }}
-              className='w-full disabled:bg-gray-600 bg-green-600 hover:bg-green-700 text-white py-3 rounded-full text-lg font-semibold transition duration-300 shadow-md'>
+              className='w-full disabled:bg-slate-700 bg-gradient-to-r from-emerald-500 via-cyan-500 to-violet-500 hover:opacity-90 text-white py-3 rounded-full text-lg font-semibold transition duration-300 shadow-lg shadow-cyan-500/20'>
                 {loading ? "Starting..." : "Start Interview"}
               </motion.button>
           </div>

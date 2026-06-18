@@ -43,17 +43,20 @@ function Navbar() {
     }
 
     return (
-        <div className='bg-[#f3f3f3] flex justify-center px-4 pt-6'>
+        <div className='flex justify-center px-4 pt-6'>
             <motion.div 
             initial={{ opacity: 0, y: -50 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{duration: 0.5}}
-            className='w-full max-w-6xl bg-white rounded-[24px] shadow-sm border border-gray-200 px-8 py-4 flex justify-between items-center relative'> 
+            className='w-full max-w-6xl rounded-[28px] border border-white/10 bg-slate-950/70 backdrop-blur-xl px-6 sm:px-8 py-4 flex justify-between items-center relative shadow-[0_20px_80px_rgba(0,0,0,0.35)]'> 
                 <div className='flex items-center gap-3 cursor-pointer'>
-                    <div className='bg-black text-white p-2 rounded-lg'>
+                    <div className='bg-gradient-to-br from-emerald-400 via-cyan-400 to-violet-500 text-slate-950 p-2 rounded-xl shadow-lg shadow-emerald-500/20'>
                         <BsRobot size={20} />
                     </div>
-                    <h1 className='font-semibold hidden md:block text-lg'>HirePilot</h1>
+                    <div className='hidden md:block'>
+                        <h1 className='font-semibold text-lg text-white'>PrepPulse</h1>
+                        <p className='text-xs text-slate-400 -mt-0.5'>AI interview cockpit</p>
+                    </div>
                 </div>
 
                 <div className='flex items-center gap-6 relative'>
@@ -67,16 +70,16 @@ function Navbar() {
                             setCreditPopup(!creditPopup);
                             setUserPopup(false);
                         }}
-                        className='flex items-center gap-2 bg-gray-100 px-4 py-2 rounded-full text-md hover:bg-gray-200 transition'>
+                        className='flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-md text-slate-100 hover:bg-white/10 transition'>
                             <BsCoin size={20} />
                             {userData?.credits || 0}
                         </button>
                         {creditPopup && (
-                            <div className='absolute right-[-50px] mt-3 w-64 bg-white shadow-xl border border-gray-200 rounded p-5 z-50'>
-                                <p className='text-sm text-gray-600 mb-4'>Need more credits? <br /> Upgrade your plan at any time.</p>
+                            <div className='absolute right-[-50px] mt-3 w-64 rounded-2xl border border-white/10 bg-slate-950/95 shadow-2xl shadow-black/30 p-5 z-50 backdrop-blur-xl'>
+                                <p className='text-sm text-slate-300 mb-4'>Need more credits? <br /> Upgrade your plan at any time.</p>
                                 <button
                                 onClick={() => navigate("/pricing")}
-                                className='w-full bg-black text-white py-2 rounded-lg text-sm cursor-pointer hover:bg-gray-800 transition'>
+                                className='w-full bg-gradient-to-r from-emerald-500 to-cyan-500 text-white py-2 rounded-xl text-sm cursor-pointer hover:opacity-90 transition'>
                                     Upgrade Now
                                 </button>
                             </div>
@@ -93,22 +96,22 @@ function Navbar() {
                             setUserPopup(!userPopup);
                             setCreditPopup(false);
                         }}
-                        className='w-9 h-9 bg-black text-white rounded-full flex items-center justify-center font-semibold'>
+                        className='w-9 h-9 rounded-full bg-gradient-to-br from-emerald-400 via-cyan-400 to-violet-500 text-slate-950 flex items-center justify-center font-semibold shadow-lg shadow-cyan-500/10'>
                             {userData ? userData?.name.slice(0,1).toUpperCase() : <FaUserAstronaut size={17} />}
                         </button>
                         {userPopup && (
-                            <div className='absolute right-0 mt-3 w-48 bg-white shadow-xl border border-gray-200 rounded-xl p-4 z-50'>
-                                <p className='text-md text-blue-500 font-medium mb-1'>
+                            <div className='absolute right-0 mt-3 w-48 rounded-2xl border border-white/10 bg-slate-950/95 shadow-2xl shadow-black/30 p-4 z-50 backdrop-blur-xl'>
+                                <p className='text-md text-cyan-300 font-medium mb-1'>
                                     {userData?.name}
                                 </p>
                                 <button 
                                 onClick={() => navigate("/history")}
-                                className='w-full text-left text-sm py-2 hover:text-black text-gray-600'>
+                                className='w-full text-left text-sm py-2 hover:text-white text-slate-300'>
                                     Interview History
                                 </button>
                                 <button 
                                 onClick={handleClickLogout}
-                                className='w-full text-left text-sm py-2 flex items-center gap-2 text-red-500'>
+                                className='w-full text-left text-sm py-2 flex items-center gap-2 text-rose-400'>
                                     <HiOutlineLogout size={16} />
                                     Logout
                                 </button>

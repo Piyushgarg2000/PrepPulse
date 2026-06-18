@@ -1,6 +1,6 @@
-# React + Vite
+# PrepPulse
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+PrepPulse is the client app for the AI interview practice platform.
 
 Currently, two official plugins are available:
 

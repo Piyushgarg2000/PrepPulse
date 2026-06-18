@@ -8,7 +8,7 @@ const InterviewPage = () => {
     const [interviewData, setInterviewData] = React.useState(null);
 
   return (
-    <div className='min-h-screen bg-gray-50'>
+    <div className='min-h-screen'>
         {step===1 && (
             <Step1SetUp 
             onStart={(Data) => { 

@@ -8,12 +8,12 @@ import { GoogleAuthProvider } from "firebase/auth";
 // Your web app's Firebase configuration
 const firebaseConfig = {
   apiKey: import.meta.env.VITE_FIREBASE_APIKEY,
-  authDomain: "interviewedge-500cb.firebaseapp.com",
-  projectId: "interviewedge-500cb",
-  storageBucket: "interviewedge-500cb.firebasestorage.app",
-  messagingSenderId: "289219072280",
-  appId: "1:289219072280:web:2ff04bdd85f90da8c40e6d",
-  measurementId: "G-3QTZ767D0Z"
+  authDomain: import.meta.env.VITE_FIREBASE_AUTHDOMAIN,
+  projectId: import.meta.env.VITE_FIREBASE_PROJECTID,
+  storageBucket: import.meta.env.VITE_FIREBASE_STORAGEBUCKET,
+  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGINGSENDERID,
+  appId: import.meta.env.VITE_FIREBASE_APPID,
+  measurementId: import.meta.env.VITE_FIREBASE_MEASUREMENTID
 };
 
 // Initialize Firebase

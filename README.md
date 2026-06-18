@@ -1,6 +1,6 @@
-# 🤖 AI-Interview-Agent (InterviewEdge)
+# PrepPulse
 
-AI-Interview-Agent, also shown in the UI as **InterviewEdge**, is a full-stack web application that helps you practice interviews in a realistic way. It uses AI to generate questions, lets you answer using your voice, and gives you detailed feedback on how you performed.
+PrepPulse is a full-stack web application that helps you practice interviews in a realistic way. It uses AI to generate questions, lets you answer using your voice, and gives you detailed feedback on how you performed.
 
 ---
 
@@ -56,7 +56,7 @@ AI-Interview-Agent, also shown in the UI as **InterviewEdge**, is a full-stack w
 ---
 
 ## 📁 Project Structure
-- AI-Interview-Agent/
+- PrepPulse/
 
   ├── client/ # Frontend (React app)
   ├── server/ # Backend (API)
@@ -314,13 +314,4 @@ http://localhost:5173
 
 ---
 
-## 📄 License
 
-Add your license here
-
----
-
-## 👤 Author
-
-Akash Chawla  
-[GitHub](https://github.com/jeetroy251-hue)  

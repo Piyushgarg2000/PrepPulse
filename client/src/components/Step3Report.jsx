@@ -20,7 +20,7 @@ const Step3Report = ({report}) => {
   if(!report) {
       return (
         <div className='min-h-screen flex items-center justify-center'>
-          <p className='text-gray-500 text-lg'>
+          <p className='text-slate-400 text-lg'>
             Loading Report...
           </p>
         </div>
@@ -174,34 +174,34 @@ const Step3Report = ({report}) => {
   }
 
   return (
-    <div className='min-h-screen bg-linear-to-br from-gray-50 to-green-50 px-5 sm:px-6 lg:px-10 py-8'>
+    <div className='min-h-screen px-5 sm:px-6 lg:px-10 py-8'>
       <div className='mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4'>
         <div className='mb-10 w-full flex items-center gap-4 flex-wrap'>
           <button 
           onClick={() => navigate(-1)}
-          className='mt-1 p-3 rounded-full bg-white shadow hover:shadow-md transition'>
-            <FaArrowLeft className='text-gray-600' />
+          className='mt-1 p-3 rounded-full border border-white/10 bg-white/5 shadow-lg shadow-black/20 hover:bg-white/10 transition backdrop-blur-xl'>
+            <FaArrowLeft className='text-slate-200' />
           </button>
           <div className=''>
-            <h1 className='text-3xl font-bold flex-nowrap text-gray-800'>
+            <h1 className='text-3xl font-bold flex-nowrap text-white'>
               Interview Analytics Dashboard
             </h1>
-            <p className='text-gray-500 mt-2'>
+            <p className='text-slate-400 mt-2'>
               AI-Powered performance insights
             </p>
           </div>
         </div>
         <button
         onClick={downloadPDf} 
-        className='bg-emerald-600 hover:bg-emerald-700 text-white py-3 px-4 rounded-xl shadow-md transition-all duration-300 font-semibold text-sm sm:text-base text-nowrap'>Download PDF</button>
+        className='bg-gradient-to-r from-emerald-500 via-cyan-500 to-violet-500 hover:opacity-90 text-white py-3 px-4 rounded-xl shadow-lg shadow-cyan-500/20 transition-all duration-300 font-semibold text-sm sm:text-base text-nowrap'>Download PDF</button>
       </div>
       <div className='grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8'>
         <div className='space-y-6'>
           <motion.div
-          className='bg-white rounded-2xl sm:rounded-3xl shadow-lg p-6 sm:p-8 text-center'
+          className='rounded-3xl border border-white/10 bg-slate-950/70 p-6 sm:p-8 text-center shadow-[0_20px_80px_rgba(0,0,0,0.2)] backdrop-blur-xl'
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}>
-            <h3 className='text-gray-500 mb-4 sm:mb-6 text-sm sm:text-base'>Overall Performance</h3>
+            <h3 className='text-slate-400 mb-4 sm:mb-6 text-sm sm:text-base'>Overall Performance</h3>
             <div className='relative w-20 h-20 sm:w-25 sm:h-25 mx-auto'>
                         <CircularProgressbar 
                         value={percentage} 
@@ -215,21 +215,21 @@ const Step3Report = ({report}) => {
                         />
                     </div>
 
-                    <p className='text-gray-400 mt-3 text-xs sm:text-sm'>
+                    <p className='text-slate-500 mt-3 text-xs sm:text-sm'>
                       Out of 10
                     </p>
                     <div className='mt-4'>
-                      <p className='font-semibold text-gray-800 text-sm sm:text-base'>
+                      <p className='font-semibold text-white text-sm sm:text-base'>
                         {performanceText}
                       </p>
-                      <p className='text-gray-500 text-xs sm:text-sm mt-1'>{shortTagline}</p>
+                      <p className='text-slate-400 text-xs sm:text-sm mt-1'>{shortTagline}</p>
                     </div>
           </motion.div>
           <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          className='bg-white reounded-2xl sm:rounded-3xl shadow-lg p-6 sm:p-8'>
-            <h3 className='text-base sm:text-lg font-semibold text-gray-700 mb-6'>
+          className='rounded-3xl border border-white/10 bg-slate-950/70 p-6 sm:p-8 shadow-[0_20px_80px_rgba(0,0,0,0.2)] backdrop-blur-xl'>
+            <h3 className='text-base sm:text-lg font-semibold text-slate-200 mb-6'>
               Skill Evaluation
             </h3> 
             <div className='space-y-5'>
@@ -238,11 +238,11 @@ const Step3Report = ({report}) => {
                   <div key={index}>
                     <div className='flex justify-between mb-2 text-sm sm:text-base'>
                       <span>{skill.label}</span>
-                      <span className='font-semibold text-green-600 '>{skill.value}</span>
+                      <span className='font-semibold text-cyan-300 '>{skill.value}</span>
                     </div>
-                    <div className='bg-gray-200 h-2 sm:h-3 rounded-full'>
+                    <div className='bg-white/10 h-2 sm:h-3 rounded-full'>
                       <div 
-                      className='bg-green-500 h-full rounded-full'
+                      className='bg-gradient-to-r from-emerald-500 via-cyan-500 to-violet-500 h-full rounded-full'
                       style={{ width: `${skill.value * 10}%`}}></div>
                     </div>
                   </div>
@@ -255,8 +255,8 @@ const Step3Report = ({report}) => {
           <motion.div 
           initial= {{ opacity: 0 }}
           animate= {{ opacity: 1 }}
-          className='bg-white rounded-2xl sm:rounded-3xl shadow-lg p-5 sm:p-8'>
-            <h3 className='text-base sm:text-lg font-semibold text-gray-700 mb-4 sm:mb-6'>
+          className='rounded-3xl border border-white/10 bg-slate-950/70 p-5 sm:p-8 shadow-[0_20px_80px_rgba(0,0,0,0.2)] backdrop-blur-xl'>
+            <h3 className='text-base sm:text-lg font-semibold text-slate-200 mb-4 sm:mb-6'>
               Performance Trend
             </h3>
             <div className='h-64 sm:h-72'>
@@ -275,34 +275,34 @@ const Step3Report = ({report}) => {
           <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          className='bg-white rounded-2xl sm:rounded3xl shadow-lg p-5 sm:p-8'>
-            <h3 className='text-base sm:text-lg font-semibold text-gray-700 mb-6'>
+          className='rounded-3xl border border-white/10 bg-slate-950/70 p-5 sm:p-8 shadow-[0_20px_80px_rgba(0,0,0,0.2)] backdrop-blur-xl'>
+            <h3 className='text-base sm:text-lg font-semibold text-slate-200 mb-6'>
               Question Breakdown
             </h3>
             <div className='space-y-6'>
               {questionWiseScore.map((q, index) => (
                 <div 
                 key={index}
-                className='bg-gray-50 p-4 sm:p-6 rounded-xl sm:rounded-2xl border border-gray-200'>
+                className='rounded-2xl border border-white/10 bg-white/5 p-4 sm:p-6'>
                   <div className='flex flex-col sm:flex-row sm:justify-between sm:items-start gap-3 mb-4'>
                     <div>
-                      <p className='text-sm text-gray-400'>
+                      <p className='text-sm text-slate-500'>
                         Question {index + 1}
                       </p> 
-                      <p className='font-semibold text-gray-800 text-sm sm:text-base leading-relaxed'>
+                      <p className='font-semibold text-white text-sm sm:text-base leading-relaxed'>
                         {q.questionText || q.question || "Question not available"}
                       </p>
                     </div>
-                    <div className='bg-green-100 text-green-600 px-3 py-1 rounded-full font-bold text-xs sm:text-sm w-fit'>
+                    <div className='bg-emerald-500/15 text-emerald-300 border border-emerald-400/20 px-3 py-1 rounded-full font-bold text-xs sm:text-sm w-fit'>
                       {q.score ?? 0}/10
                     </div>
                   </div>
 
-                  <div className='bg-green-50 border border-green-200 p-4 rounded-lg'>
-                    <p className='text-xs text-green-600 font-semibold mb-1'>
+                  <div className='rounded-2xl border border-cyan-400/20 bg-cyan-500/10 p-4'>
+                    <p className='text-xs text-cyan-300 font-semibold mb-1'>
                       AI Feedback
                     </p>
-                    <p className='text-sm text-gray-700 leading-relaxed'>
+                    <p className='text-sm text-slate-300 leading-relaxed'>
                       {q.feedback && q.feedback.trim() !== "" 
                       ? q.feedback 
                       : "No Feedback Available for this question."}
